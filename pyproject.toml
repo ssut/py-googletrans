@@ -1,46 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name = "googletrans"
-version = "4.0.2"
-description = "An unofficial Google Translate API for Python"
-readme = "README.rst"
-requires-python = ">=3.8"
-dependencies = ["httpx[http2]>=0.27.2"]
+name = "gtrans"
+version = "1.0.0"
+description = "Modern, self-healing Google Translate client and API server — successor to py-googletrans"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "gtrans contributors" }]
+keywords = ["google", "translate", "translation", "api", "self-healing"]
 classifiers = [
-  "Development Status :: 5 - Production/Stable",
-  "Intended Audience :: Education",
-  "Intended Audience :: End Users/Desktop",
-  "License :: OSI Approved :: MIT License",
-  "Operating System :: POSIX",
-  "Operating System :: Microsoft :: Windows",
-  "Operating System :: MacOS :: MacOS X",
-  "Topic :: Education",
-  "Programming Language :: Python",
-  "Programming Language :: Python :: 3.8",
-  "Programming Language :: Python :: 3.9",
-  "Programming Language :: Python :: 3.10",
-  "Programming Language :: Python :: 3.11",
-  "Programming Language :: Python :: 3.12",
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "httpx>=0.27",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "pytest-asyncio", "pytest-cov", "ruff>=0.7"]
-
-[tool.setuptools]
-license-files = ["LICENSE"]
-
-[tool.uv]
-dev-dependencies = ["pytest", "pytest-asyncio", "pytest-cov", "ruff>=0.7"]
-
-[project.scripts]
-translate = "googletrans:translate"
+server = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "httpx>=0.27",
+]
 
 [project.urls]
-homepage = "https://github.com/ssut/py-googletrans"
+Homepage = "https://github.com/ssut/py-googletrans"  # upstream inspiration
 
-[[project.authors]]
-name = "Suhun Han"
-email = "suhunhankr@gmail.com"
+[tool.setuptools.packages.find]
+include = ["gtrans*"]
 
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

@@ -87,8 +87,8 @@ class Translator:
             )
 
             # if we have a service url pointing to client api we force the use of it as defaut client
-            for t in enumerate(service_urls):
-                api_type = re.search("googleapis", service_urls[0])
+            for url in service_urls:
+                api_type = re.search("googleapis", url)
                 if api_type:
                     self.service_urls = ["translate.googleapis.com"]
                     self.client_type = "gtx"
